@@ -3,18 +3,17 @@ This page described the workflow and steps on how to run the collective disambig
 ## Prerequisites (based on the testing environment)
 The followings are the settings of the tested environment:
 
-* [JDK 1.7.0]
+* __JDK 1.7.0__
 
-* [Scala 2.9.2]
+* __Scala 2.9.2__
 
-* [Apache Maven 2.2.1]
+*  __Apache Maven 2.2.1__
   - Other Maven versions may not resolve dependencies successfully, change to Maven 2.2.1 if you encounter problems. 
 
-* [Apache Pig 0.10.0]
-
-* [Apache Hadoop 1.0.2]
+* __Apache Hadoop 1.0.2__  [Set up guide](http://hadoop.apache.org/common/docs/stable/cluster_setup.html)
   - Running Pig Scripts in local mode will not require a standalone hadoop installation because Pig uses a bundled version of Hadoop
 
+* __Apache Pig 0.10.0__  [Set up guide](http://pig.apache.org/docs/r0.10.0/start.html)
 
 ##Installation guide
 1. Clone out the master branch of [https://github.com/hunterhector/dbpedia-spotlight]
@@ -77,7 +76,7 @@ Alternatively, you could run the classes by simply calling the class, but make s
 Now the graph generation process is done. You could start using the disambiguation.
 
 ## Disambiguation
-The disambiguation module has not yet been included in the restful server. To run the disambiguator, you need to write a class to use the ```GraphBasedDisambiguator```. A sample implementation is provided by [GraphBasedDisambiguatorRunner](https://github.com/hunterhector/dbpedia-spotlight/blob/master/collective/src/main/scala/org/dbpedia/spotlight/disambiguate/GraphBasedDisambiguatorRunner.scala). Similarly, you can run this sample class by using a launcher
+The disambiguation module has not yet been included in the restful server. To run the disambiguator, you need to write a class to use the ```GraphBasedDisambiguator```. A sample implementation is provided by [GraphBasedDisambiguatorRunner](https://github.com/hunterhector/dbpedia-spotlight/blob/master/collective/src/main/scala/org/dbpedia/spotlight/disambiguate/GraphBasedDisambiguatorRunner.scala). Similarly, you can run this sample class by using a launcher (Result are simply dumped in standard out)
 ```
 mvn scala:run -Dlauncher=disambiguate
 ```
@@ -87,10 +86,3 @@ mvn scala:run -DmainClass=org.dbpedia.spotlight.disambiguate.GraphBasedDisambigu
 ```
 
 NOTE: There are still some problems at the final stage of graph based disambiguator that the PageRank will probably return NaN values for ranks (especially when the iteration time becomes larger). The cause of this problem is still under inspection.
-
-   
-
-
-
-
-
