@@ -16,7 +16,7 @@ The followings are the settings of the tested environment:
 * __Apache Pig 0.10.0__  [Set up guide](http://pig.apache.org/docs/r0.10.0/start.html)
 
 ##Installation guide
-1. Clone out the master branch of [https://github.com/hunterhector/dbpedia-spotlight]
+1. Clone out the master branch of https://github.com/hunterhector/dbpedia-spotlight
 ```
 git clone https://github.com/hunterhector/dbpedia-spotlight
 ```
