@@ -1,0 +1,1 @@
+This page described the workflow and steps on how to run the collective disambiguation module on this [branch] (hunterhector/dbpedia-spotlight)
