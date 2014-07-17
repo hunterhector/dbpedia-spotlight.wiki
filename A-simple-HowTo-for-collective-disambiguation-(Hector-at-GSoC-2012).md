@@ -45,7 +45,7 @@ Or you can download my graph files [here](https://dl.dropboxusercontent.com/u/95
      labels_en.nt.bz2
      redirects_en.nt.bz2
    3. stopwords.en.list (try [here](http://wifo5-04.informatik.uni-mannheim.de/downloads/release-0.4/stopwords.en.list) )
-   4. enwiki-latest-pages-articles.xml.bz2 (here : http://dumps.wikimedia.org/enwiki/)  or any other wiki dump you like.
+   4. enwiki-latest-pages-articles.xml.bz2 (find them [here]http://dumps.wikimedia.org/enwiki/)  or any other wiki dump you like.
 
 1. Generate occs.tsv using ```ExtractOccsFromWikipedia``` (which is to follow the first few steps in the index [script](https://github.com/hunterhector/dbpedia-spotlight/blob/master/bin/index.sh) )
   ```
