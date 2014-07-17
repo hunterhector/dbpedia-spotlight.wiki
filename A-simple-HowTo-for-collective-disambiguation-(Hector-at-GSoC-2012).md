@@ -52,11 +52,13 @@ Or you can download my graph files [here](https://dl.dropboxusercontent.com/u/95
   mvn scala:run -DmainClass=org.dbpedia.spotlight.lucene.index.ExtractOccsFromWikipedia "-DaddArgs=$INDEX_CONFIG_FILE|output/occs.tsv"
   ```
 2. Count co-occurrences using Pig.
+
   ```
   hadoop fs -copyFromLocal path/to/your/occs.tsv .
   pig CooccurrencesCount.pig
   hadoop fs -getmerge co-occs-count.tsv path/to/store/result/co-occs-count.tsv
   ```
+
 3. Now you can begin to generate the graphs, go to the collective directory (where the corresponding pom.xml exists).
   ```
   cd collective
