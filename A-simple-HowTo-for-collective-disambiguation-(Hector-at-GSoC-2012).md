@@ -37,7 +37,7 @@ To shorten the running time, the current implementation finish all basic graph a
 
 Or you can download my graph files [here](https://dl.dropboxusercontent.com/u/9546713/downloads/graph.tar.gz).
 
-1. Prepare Files will be needed and edit conf/index.properties to point to correct files, which includes:
+1. Prepare files needed and edit conf/index.properties to point to these files, which includes:
    1. blacklistedURIPatterns.en.list     (you could just put an empty file with this name there, it is a filter that will remove URI that you don't like)
    2. The following files can be found on [this page](http://wiki.dbpedia.org/Downloads39), you can go to the page source and search for the file names:
      instance_types_en.nt.bz2  
