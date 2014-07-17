@@ -29,25 +29,38 @@ git clone https://github.com/hunterhector/dbpedia-spotlight
     * Set graph ```org.dbpedia.spotlight.graph.offline``` to read graph on disk, which consumes less memory but would make the process slower
     * The other properties directories are all relevant paths to the root directory ```org.dbpedia.spotlight.graph.dir```. The simple way is to leave them as they are.
 
-## Graph generation
+## Graph generation 
+
+__Try the new Pig based generation [here](https://github.com/dbpedia-spotlight/dbpedia-spotlight/wiki/A-simple-HowTo-for-collective-disambiguation#graph-generation) !__
+
 To shorten the running time, the current implementation finish all basic graph and semantic calculation at indexing time. There are a few steps need to be run to generate all the files.
 
-Or you can download my graph files here (Not ready yet).
+Or you can download my graph files [here](https://dl.dropboxusercontent.com/u/9546713/downloads/graph.tar.gz).
 
-1. Generate occs.tsv using ```ExtractOccsFromWikipedia```
-```
-mvn scala:run -DmainClass=org.dbpedia.spotlight.lucene.index.ExtractOccsFromWikipedia "-DaddArgs=$INDEX_CONFIG_FILE|output/occs.tsv"
-```
+1. Prepare Files will be needed and edit conf/index.properties to point to correct files, which includes:
+   1. blacklistedURIPatterns.en.list     (you could just put an empty file with this name there, it is a filter that will remove URI that you don't like)
+   2. The following files can be found on [this page](http://wiki.dbpedia.org/Downloads39), you can go to the page source and search for the file names:
+     instance_types_en.nt.bz2  
+     disambiguations_en.nt.bz2           
+     labels_en.nt.bz2
+     redirects_en.nt.bz2
+   3. stopwords.en.list (try [here](http://wifo5-04.informatik.uni-mannheim.de/downloads/release-0.4/stopwords.en.list) )
+   4. enwiki-latest-pages-articles.xml.bz2 (here : http://dumps.wikimedia.org/enwiki/)  or any other wiki dump you like.
+
+1. Generate occs.tsv using ```ExtractOccsFromWikipedia``` (which is to follow the first few steps in the index [script](https://github.com/hunterhector/dbpedia-spotlight/blob/master/bin/index.sh) )
+  ```
+  mvn scala:run -DmainClass=org.dbpedia.spotlight.lucene.index.ExtractOccsFromWikipedia "-DaddArgs=$INDEX_CONFIG_FILE|output/occs.tsv"
+  ```
 2. Count co-occurrences using Pig.
-```
-hadoop fs -copyFromLocal path/to/your/occs.tsv .
-pig CooccurrencesCount.pig
-hadoop fs -getmerge co-occs-count.tsv path/to/store/result/co-occs-count.tsv
-```
+  ```
+  hadoop fs -copyFromLocal path/to/your/occs.tsv .
+  pig CooccurrencesCount.pig
+  hadoop fs -getmerge co-occs-count.tsv path/to/store/result/co-occs-count.tsv
+  ```
 3. Now you can begin to generate the graphs, go to the collective directory (where the corresponding pom.xml exists).
-```
-cd collective
-```
+  ```
+  cd collective
+  ```
 4. For simplicity and test purpose, there are launchers defined in pom. So the simplest way to generate the graphs is to use the launchers. First you need to create the occs, cooccs, occsTranspose graph by running: 
     * ```mvn scala:run -Dlauncher=makegraph```
 
