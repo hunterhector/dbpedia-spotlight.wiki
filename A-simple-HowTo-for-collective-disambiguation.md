@@ -1,3 +1,8 @@
+**This page is no longer maintained**
+
+**For current status and downloads, please referred to the updated main wiki page at DBpedia's main repostory**
+https://github.com/dbpedia-spotlight/dbpedia-spotlight/wiki/A-simple-HowTo-for-collective-disambiguation
+
 This page describes the workflow and steps on how to run the collective disambiguation module on this [branch] (https://github.com/hunterhector/dbpedia-spotlight). Please note that the module is currently under experimental and subject to change. The module was tested on ARCH-3.3.8.1. The pig scripts were only tested on a pseudo-distributive mode.
 
 ## Prerequisites (based on the testing environment)
